@@ -1,0 +1,698 @@
+/* ==========================================================================
+   StudyHub — dizayn fayli
+   Barcha sahifalar shu fayldan foydalanadi: oq fon + toʻq koʻk (navy) ranglar.
+   Oʻzgartirishni shu fayldan boshlang — ranglar :root ichida.
+   ========================================================================== */
+
+:root {
+  --navy: #0b2545;        /* asosiy toʻq koʻk */
+  --navy-600: #143a63;
+  --navy-500: #1d4e89;
+  --tint: #edf2f9;        /* och koʻk fon */
+  --tint-2: #f7f9fc;
+  --ink: #0e1b2e;         /* matn rangi */
+  --muted: #5a6b84;       /* ikkinchi darajali matn */
+  --line: #e3e9f2;        /* chiziqlar / ramkalar */
+  --white: #ffffff;
+  --note-bg: #fff8ec;     /* ogohlantirish fon */
+  --note-line: #f2e0c0;
+  --note-ink: #7a5b22;
+  --ok-bg: #eaf7f0;
+  --ok-line: #b7e3c6;
+  --ok-ink: #14653a;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(11, 37, 69, 0.07);
+  --shadow-lg: 0 18px 44px rgba(11, 37, 69, 0.12);
+  --max: 1140px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.5em;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0 0 1em; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 3px solid rgba(29, 78, 137, 0.4);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section { padding: 64px 0; }
+
+.section--tint {
+  background: var(--tint-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 6px; }
+
+.section-sub { margin: 0; color: var(--muted); max-width: 60ch; }
+
+/* ------------------------------- Tugmalar -------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-600); transform: translateY(-1px); }
+
+.btn-outline { background: #fff; color: var(--navy); border-color: var(--line); }
+.btn-outline:hover { background: var(--tint); border-color: var(--navy); }
+
+.btn-light { background: #fff; color: var(--navy); }
+.btn-light:hover { background: var(--tint); }
+
+.btn-sm { min-height: 40px; padding: 8px 16px; font-size: 0.88rem; }
+.btn-block { width: 100%; }
+
+/* -------------------------------- Sarlavha ------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.nav { display: flex; align-items: center; gap: 4px; }
+
+.nav a:not(.btn) {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav a:not(.btn):hover { background: var(--tint); color: var(--navy); }
+.nav a.is-active { background: var(--tint); color: var(--navy); }
+.nav .nav-cta { margin-left: 8px; }
+
+.nav-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* --------------------------------- Hero ---------------------------------- */
+
+.hero { padding: 72px 0 56px; }
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  margin-bottom: 18px;
+}
+
+.lead {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.page-hero { padding: 52px 0 40px; background: var(--tint-2); border-bottom: 1px solid var(--line); }
+.page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.page-hero .lead { font-size: 1.05rem; }
+
+.breadcrumb {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.breadcrumb:hover { color: var(--navy); }
+
+/* --------------------------------- Qidiruv ------------------------------- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 660px;
+  margin-top: 30px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding-left: 10px;
+}
+
+.search-field svg { flex: none; color: var(--muted); }
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+}
+
+.hint { margin-top: 14px; font-size: 0.88rem; color: var(--muted); }
+
+/* ------------------------------- Boʻlimlar ------------------------------- */
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 16px;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.cat-card:hover { border-color: var(--navy); box-shadow: var(--shadow); transform: translateY(-3px); }
+
+.cat-card.is-active {
+  border-color: var(--navy);
+  background: var(--navy);
+}
+.cat-card.is-active h3,
+.cat-card.is-active .cat-count { color: #fff; }
+.cat-card.is-active p { color: #c6d4e6; }
+.cat-card.is-active .cat-icon { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+.cat-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--navy);
+}
+
+.cat-card h3 { margin: 0; font-size: 1.05rem; }
+.cat-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.cat-count { font-size: 0.8rem; font-weight: 700; color: var(--navy-500); }
+
+/* ----------------------------- Material kartalari ------------------------ */
+
+.notice {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding: 14px 18px;
+  background: var(--note-bg);
+  border: 1px solid var(--note-line);
+  border-radius: 12px;
+  color: var(--note-ink);
+  font-size: 0.92rem;
+}
+
+.notice svg { flex: none; margin-top: 3px; }
+.notice p { margin: 0; }
+
+.results { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.results span { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+.mat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover { border-color: #cfdcec; box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-example { background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.card h3 { margin: 0; font-size: 1.12rem; }
+.card-desc { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.empty {
+  padding: 48px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.empty h3 { margin-bottom: 6px; }
+.empty p { color: var(--muted); }
+
+/* --------------------------------- CTA ----------------------------------- */
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  flex-wrap: wrap;
+  padding: 42px;
+  background: var(--navy);
+  border-radius: 20px;
+  color: #c6d4e6;
+}
+.cta h2 { color: #fff; font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 8px; }
+.cta p { margin: 0; max-width: 52ch; }
+
+/* --------------------------------- Sahifalar ----------------------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.prose h2 { font-size: 1.4rem; margin-top: 34px; }
+.prose h3 { font-size: 1.1rem; margin-top: 26px; }
+.prose p, .prose li { color: var(--muted); }
+.prose li { position: relative; padding-left: 26px; margin-bottom: 10px; }
+.prose li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.prose strong { color: var(--navy); }
+
+.steps { display: grid; gap: 16px; }
+.step {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.step-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+.step h3 { margin: 0 0 4px; font-size: 1rem; }
+.step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+.info-card {
+  padding: 24px;
+  background: var(--tint-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.info-card h3 { font-size: 1.05rem; }
+.info-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0; }
+
+.contact-list { display: grid; gap: 14px; }
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.contact-item .cat-icon { margin: 0; }
+.contact-item h3 { margin: 0 0 2px; font-size: 0.98rem; }
+.contact-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* ------------------------------- Tafsilotlar ----------------------------- */
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.detail-body {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.detail-body h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.detail-body h2 { font-size: 1.15rem; margin-top: 28px; }
+.detail-body p { color: var(--muted); }
+
+.topic-list { display: grid; gap: 10px; }
+.topic-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--tint-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+.topic-list li svg { flex: none; margin-top: 3px; color: var(--navy-500); }
+
+.spec {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.spec dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0 0 20px; }
+.spec dt { font-size: 0.85rem; color: var(--muted); }
+.spec dd { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--navy); text-align: right; }
+
+/* --------------------------------- Forma --------------------------------- */
+
+.form {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.form h2 { font-size: 1.3rem; }
+.form > p { color: var(--muted); font-size: 0.95rem; }
+
+.field { margin-bottom: 18px; }
+.field label { display: block; margin-bottom: 7px; font-size: 0.92rem; font-weight: 600; color: var(--navy); }
+.field .help { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--navy-500);
+  box-shadow: 0 0 0 4px rgba(29, 78, 137, 0.12);
+}
+
+textarea { min-height: 130px; resize: vertical; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--tint-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.success {
+  padding: 18px 20px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  border-radius: 12px;
+  color: var(--ok-ink);
+  font-size: 0.94rem;
+}
+.success strong { display: block; margin-bottom: 4px; }
+
+/* --------------------------------- Footer -------------------------------- */
+
+.site-footer {
+  margin-top: 64px;
+  padding: 52px 0 26px;
+  background: var(--navy);
+  color: #b9c8dd;
+  font-size: 0.92rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 34px;
+}
+
+.site-footer .brand { color: #fff; }
+.site-footer .brand-mark { background: #fff; color: var(--navy); }
+.site-footer h4 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-text { max-width: 46ch; margin-top: 16px; }
+.footer-links li { margin-bottom: 9px; }
+.footer-links a:hover { color: #fff; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.85rem;
+  color: #8fa3bf;
+}
+
+/* ------------------------------- Moslashuv ------------------------------- */
+
+@media (max-width: 980px) {
+  .split,
+  .detail-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: grid; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 20px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .site-header.is-open .nav { display: flex; }
+  .nav a:not(.btn) { padding: 13px 12px; }
+  .nav .nav-cta { margin: 8px 0 0; }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 44px 0; }
+  .hero { padding: 46px 0 34px; }
+  .page-hero { padding: 36px 0 30px; }
+  .search { flex-direction: column; align-items: stretch; }
+  .search .btn { width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  .form, .detail-body, .cta { padding: 22px; }
+  .card { padding: 20px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .mat-grid { grid-template-columns: 1fr; }
+}

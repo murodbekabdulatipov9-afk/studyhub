@@ -1,0 +1,32 @@
+# ==========================================================================
+# StudyHub — systemd xizmati
+# --------------------------------------------------------------------------
+# server.pl ni "doimiy" ishga tushiradi: server qayta ishga tushsa yoki
+# kompyuter qayta yoqilsa — sayt o'zi qayta ochiladi.
+#
+# O'rnatish:  sudo cp deploy/studyhub.service /etc/systemd/system/
+#             sudo systemctl daemon-reload
+#             sudo systemctl enable --now studyhub
+# Tekshirish: systemctl status studyhub
+# Jurnal:     journalctl -u studyhub -f
+# ==========================================================================
+
+[Unit]
+Description=StudyHub — ochiq sayt + admin panel (Perl server)
+After=network.target
+
+[Service]
+Type=simple
+User=studyhub
+Group=studyhub
+WorkingDirectory=/opt/studyhub
+ExecStart=/usr/bin/perl /opt/studyhub/server.pl 8080
+Restart=always
+RestartSec=3
+
+# Xavfsizlik cheklovlari (sayt uchun yetarli)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin panel — StudyHub</title>
+  <!-- SEO indekslashga ruxsat yo'q: admin sahifa qidiruvda chiqmasin -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B2545'/><text x='16' y='23' font-family='Arial' font-size='19' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Admin sahifasiga tegishli qo'shimcha uslublar (saytning qolgan
+       qismiga tegmaydi — shu blok ichida saqlanadi) */
+    .admin-box {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }
+    /* Jadval telefonda sahifani emas, o'z ichida siljitsin */
+    .table-wrap { overflow-x: auto; }
+
+    .admin-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .admin-table th, .admin-table td {
+      text-align: left; padding: 11px 8px;
+      border-bottom: 1px solid var(--line); vertical-align: middle;
+    }
+    .admin-table th {
+      color: var(--muted); font-weight: 600; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .admin-table .t-title { font-weight: 600; color: var(--navy); }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; border: 1px solid var(--line);
+      background: var(--tint-2); color: var(--muted); white-space: nowrap;
+    }
+    .pill-ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .msg-error {
+      background: var(--note-bg); border: 1px solid var(--note-line);
+      color: var(--note-ink); border-radius: 10px; padding: 10px 14px;
+      margin-bottom: 16px; font-size: 0.92rem;
+    }
+    .msg-ok {
+      background: var(--ok-bg); border: 1px solid var(--ok-line);
+      color: var(--ok-ink); border-radius: 10px; padding: 10px 14px;
+      margin-bottom: 16px; font-size: 0.92rem;
+    }
+    .editor-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .file-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .row-empty { text-align: center; color: var(--muted); padding: 26px 0; }
+    .admin-logout { margin-left: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ SARLAVHA ============================ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">S</span>
+        <span>StudyHub</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="main-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="request.html">Soʻrov berish</a>
+        <a href="about.html">Biz haqimizda</a>
+        <a href="contact.html">Aloqa</a>
+        <button class="btn btn-outline btn-sm admin-logout" id="logout-btn" type="button" hidden>Chiqish</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================== SARLAVHA ========================= -->
+    <section class="page-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">Bosh sahifa</a>
+        <span class="eyebrow">Admin</span>
+        <h1>Boshqaruv paneli</h1>
+        <p class="lead">
+          Materiallarni qoʻshish, tahrirlash va oʻchirish faqat shu yerda.
+          Kirish server tomonida tekshiriladi — brauzerda yashirilgan tugmalar emas.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================ KIRISH ============================= -->
+    <section class="section" id="login-view">
+      <div class="container">
+        <div class="admin-box">
+          <div class="msg-error" id="login-error" hidden></div>
+
+          <form id="login-form" novalidate>
+            <h2 style="margin-top:0">Tizimga kirish</h2>
+            <p>Admin login va parolingizni kiriting.</p>
+
+            <div class="field">
+              <label for="login-user">Login</label>
+              <input id="login-user" name="username" type="text" required
+                     autocomplete="username" placeholder="admin">
+            </div>
+
+            <div class="field">
+              <label for="login-pass">Parol</label>
+              <input id="login-pass" name="password" type="password" required
+                     autocomplete="current-password" placeholder="••••••••">
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="login-btn">Kirish</button>
+
+            <p class="form-note">
+              <strong>Eslatma:</strong> login va parol `.env` faylida saqlanadi
+              (kodda emas). Uni GitHub'ga yuklamang — `.gitignore` allaqachon
+              himoya qiladi.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PANEL ============================= -->
+    <section class="section" id="panel-view" hidden>
+      <div class="container">
+
+        <div class="admin-toolbar">
+          <div>
+            <h2 style="margin:0">Materiallar</h2>
+            <p class="form-note" style="margin:4px 0 0" id="admin-count"></p>
+          </div>
+          <button class="btn btn-primary" id="new-btn" type="button">+ Yangi material</button>
+        </div>
+
+        <div class="msg-error" id="admin-error" hidden></div>
+        <div class="msg-ok" id="admin-ok" hidden></div>
+
+        <div class="admin-grid">
+          <!-- -------------------- Jadval ------------------- -->
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Sarlavha</th>
+                  <th>Fan</th>
+                  <th>Turi</th>
+                  <th>PDF</th>
+                  <th>Holat</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="admin-rows">
+                <tr><td colspan="6" class="row-empty">Yuklanmoqda…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- -------------------- Tahrir formasi ------------------- -->
+          <div class="editor-card" id="editor" hidden>
+            <h3 id="editor-title" style="margin-top:0">Yangi material</h3>
+
+            <form id="material-form" novalidate>
+              <input type="hidden" id="m-id" value="">
+
+              <div class="field">
+                <label for="m-title">Sarlavha *</label>
+                <input id="m-title" type="text" required placeholder="Masalan: Nafas olish tizimi">
+              </div>
+
+              <div class="field">
+                <label for="m-category">Fan *</label>
+                <select id="m-category" required></select>
+              </div>
+
+              <div class="field">
+                <label for="m-desc">Qisqa tavsif *</label>
+                <textarea id="m-desc" required style="min-height:80px"
+                  placeholder="Kartada koʻrinadigan qisqa matn…"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="m-details">Batafsil</label>
+                <textarea id="m-details" style="min-height:90px"
+                  placeholder="Material sahifasida koʻrinadigan uzun matn…"></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="m-type">Turi</label>
+                  <input id="m-type" type="text" placeholder="Konspekt">
+                </div>
+                <div class="field">
+                  <label for="m-format">Format</label>
+                  <input id="m-format" type="text" placeholder="PDF · 12 sahifa">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="m-topics">Mavzular (har bir yangi qatordan)</label>
+                <textarea id="m-topics" style="min-height:80px"
+                  placeholder="Birinchi mavzu&#10;Ikkinchi mavzu"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="m-file">PDF fayl</label>
+                <input id="m-file" type="file" accept="application/pdf,.pdf">
+                <span class="file-note">Faqat PDF, maksimal 10 MB. Fayl xavfsiz papkada
+                  saqlanadi va faqat sayt orqali ochiladi. Tanlanmasa — PDF boʻlmaydi.</span>
+                <span class="file-note" id="m-file-current" hidden></span>
+              </div>
+
+              <div class="admin-actions">
+                <button class="btn btn-primary" type="submit" id="save-btn">Saqlash</button>
+                <button class="btn btn-outline" type="button" id="cancel-btn">Bekor qilish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span>StudyHub</span>
+      </div>
+      <p>Oʻzbekiston universitet talabalari uchun oʻquv materiallari sayti.</p>
+      <p class="footer-note" id="year"></p>
+    </div>
+  </footer>
+
+  <!-- data.js dan faqat STUDYHUB_CATEGORIES (fanlar roʻyxati) kerak -->
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

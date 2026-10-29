@@ -1,0 +1,15 @@
+# Maxfiy kalitlar hech qachon Git'ga tushmasin
+.env
+
+# Materiallar bazasi va yuklangan PDF fayllar
+private/
+
+# Mahalliy server jurnali
+*.log
+studyhub-server.log
+
+# Tizim fayllari
+.DS_Store
+Thumbs.db
+# SSH kaliti (hech qachon GitHub ga chiqmaydi)
+.ssh/
