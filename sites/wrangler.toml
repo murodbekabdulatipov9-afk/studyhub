@@ -1,0 +1,31 @@
+# StudyHub — lokal ishlab chiqish sozlamasi (wrangler dev uchun)
+# Xuddi shu rasm Sites'da ham: Worker birinchi, keyin statik fayllar.
+# Deploy konfiguratsiyasi: sites/manifest.json
+name = "studyhub"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+# R2 — private/ papkasining mahalliy nusxasi (materials.json, uploads/, ...)
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "studyhub-local"
+
+# D1 — imtihon moduli (binding nomi platformadagi bilan bir xil: EXAMS)
+# --------------------------------------------------------------------------
+# Cloudflare'dagi `database_id` (UUID) hali TASDIQLANMAGAN. Taxminiy UUID
+# yozilmaydi: noto'g'ri ID lokal `wrangler dev` ni begona bazaga ulab qo'yishi
+# mumkin. Preview/deploy uchun bu blok shart emas — Sites binding'ni o'zi
+# biriktiradi; bu faqat lokal test uchun.
+#
+# Tasdiqlangach (Cloudflare dashboard → D1 → baza nomi
+# `site-6094bf1effdb47b29a74242a117bc1ba` → Database ID) quyidagini oching:
+#
+# [[d1_databases]]
+# binding = "EXAMS"
+# database_name = "site-6094bf1effdb47b29a74242a117bc1ba"
+# database_id = "<CLOUDFLARE_D1_UUID>"
+# migrations_dir = "migrations"
+
+[assets]
+directory = "./public"
+run_worker_first = true

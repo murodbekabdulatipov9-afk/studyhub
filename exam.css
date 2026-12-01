@@ -1,0 +1,450 @@
+/* ==========================================================================
+   StudyHub — talaba imtihon sahifasi uslublari
+   Mobil birinchi (Android / iOS / Telegram ichki brauzeri), keyin desktop.
+   Asosiy ranglar va tugmalar styles.css dan olinadi.
+   ========================================================================== */
+
+.exam-body {
+  background: var(--tint-2);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ------------------------------- Yuqori panel ---------------------------- */
+
+.exam-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--navy);
+  color: #fff;
+}
+
+.exam-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.exam-brand .brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-timer.is-low { background: #b3261e; }
+
+.exam-timer-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.exam-timer strong { font-size: 18px; }
+
+/* --------------------------------- Konteyner ----------------------------- */
+
+.exam-wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px max(14px, env(safe-area-inset-right)) 96px max(14px, env(safe-area-inset-left));
+  flex: 1;
+}
+
+.exam-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.exam-h1 {
+  font-size: 22px;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.exam-h2 {
+  font-size: 17px;
+  margin: 22px 0 10px;
+}
+
+.exam-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-500);
+}
+
+.exam-desc {
+  color: var(--muted);
+  white-space: pre-line;
+  margin: 0 0 14px;
+}
+
+.exam-muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.exam-error {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdecea;
+  border: 1px solid #f5c2bd;
+  color: #8c1d18;
+  font-size: 14px;
+}
+
+/* ------------------------------ Imtihon meta --------------------------- */
+
+.exam-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.exam-meta li {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.exam-meta-key {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+/* --------------------------------- Forma -------------------------------- */
+
+.exam-field { margin-bottom: 14px; }
+
+.exam-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+
+.exam-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;           /* iOS zoom bo‘lmasligi uchun 16px */
+  background: var(--white);
+  color: var(--ink);
+}
+
+.exam-field input:focus {
+  border-color: var(--navy-500);
+  outline: 3px solid rgba(29, 78, 137, 0.18);
+  outline-offset: 0;
+}
+
+.exam-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--note-bg);
+  border: 1px solid var(--note-line);
+  color: var(--note-ink);
+  font-size: 13.5px;
+}
+
+/* --------------------------------- Test --------------------------------- */
+
+.exam-run-head { margin-bottom: 14px; }
+
+.exam-save {
+  min-height: 20px;
+  margin: 0;
+  font-size: 13px;
+  color: #14653a;
+}
+
+.exam-save.is-error { color: #8c1d18; }
+
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.q-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.q-index {
+  flex: 0 0 auto;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.q-text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.q-opts { display: grid; gap: 8px; }
+
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 48px;                      /* barmoq uchun qulay */
+  transition: border-color 0.12s ease, background 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opt:hover { border-color: #c9d6e8; }
+
+.opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.opt-mark {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid #c2cede;
+  background: #fff;
+  display: inline-grid;
+  place-items: center;
+}
+
+.opt-mark::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.opt input:checked ~ .opt-mark {
+  border-color: var(--navy-500);
+}
+
+.opt input:checked ~ .opt-mark::after { background: var(--navy-500); }
+
+.opt:has(input:checked) {
+  border-color: var(--navy-500);
+  background: #eef4fc;
+}
+
+.opt input:focus-visible ~ .opt-mark {
+  outline: 3px solid rgba(29, 78, 137, 0.35);
+  outline-offset: 2px;
+}
+
+.opt-text { font-size: 15px; line-height: 1.4; word-break: break-word; }
+
+.q-meta-line { margin-top: 10px; }
+
+.exam-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--navy-600);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* --------------------------- Yakunlash paneli --------------------------- */
+
+.exam-submit-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px calc(-1 * max(14px, env(safe-area-inset-right))) 0 calc(-1 * max(14px, env(safe-area-inset-left)));
+  padding: 12px max(14px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+}
+
+.exam-progress { font-size: 15px; }
+.exam-progress strong { font-size: 18px; color: var(--navy); }
+
+/* -------------------------------- Natija -------------------------------- */
+
+.score-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--tint);
+  margin: 6px 0 14px;
+}
+
+.score-value {
+  font-size: 46px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-max { font-size: 20px; color: var(--muted); }
+
+.score-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.res-item {
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--white);
+}
+
+.res-item.is-ok { border-left-color: #2e9e63; }
+.res-item.is-bad { border-left-color: #d0554b; }
+
+.res-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.res-prompt {
+  margin: 0;
+  flex: 1;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.res-badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.res-item.is-ok .res-badge { background: var(--ok-bg); color: var(--ok-ink); }
+.res-item.is-bad .res-badge { background: #fdecea; color: #8c1d18; }
+
+.res-answer { margin: 0 0 4px; font-size: 14px; }
+
+/* -------------------------------- Footer -------------------------------- */
+
+.exam-foot {
+  padding: 14px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* -------------------------------- Desktop ------------------------------- */
+
+@media (min-width: 720px) {
+  .exam-wrap { padding-top: 28px; }
+  .exam-card { padding: 28px; }
+  .exam-h1 { font-size: 26px; }
+  .q-card { padding: 20px; }
+  .exam-top { padding-left: 24px; padding-right: 24px; }
+  .exam-submit-bar {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .exam-meta { grid-template-columns: 1fr 1fr; }
+  .exam-meta li:last-child { grid-column: span 2; }
+  .exam-timer-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opt { transition: none; }
+}

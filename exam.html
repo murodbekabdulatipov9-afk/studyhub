@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Onlayn imtihon — StudyHub</title>
+  <meta name="description" content="StudyHub onlayn imtihoni: savollarga javob bering va natijani darhol ko‘ring.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B2545'/><text x='16' y='23' font-family='Arial' font-size='19' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="exam.css">
+</head>
+<body class="exam-body">
+
+  <header class="exam-top">
+    <a class="exam-brand" href="index.html">
+      <span class="brand-mark">S</span>
+      <span>StudyHub</span>
+    </a>
+    <div class="exam-timer" id="timer-box" hidden>
+      <span class="exam-timer-label">Qolgan vaqt</span>
+      <strong id="timer">--:--</strong>
+    </div>
+  </header>
+
+  <main class="exam-wrap">
+
+    <!-- ============================ YUKLANMOQDA ======================== -->
+    <section class="exam-card" id="loading">
+      <p class="exam-muted">Yuklanmoqda…</p>
+    </section>
+
+    <!-- ============================== XATO ============================= -->
+    <section class="exam-card" id="error" hidden>
+      <h1 class="exam-h1">Imtihon ochilmadi</h1>
+      <p class="exam-error" id="error-text"></p>
+      <p class="exam-muted">
+        Havola to‘g‘ri ekaniga ishonch hosil qiling. Imtihon yopilgan yoki
+        nashr qilinmagan bo‘lishi mumkin — bunday holda o‘qituvchiga murojaat qiling.
+      </p>
+      <a class="btn btn-outline btn-block" href="index.html">Bosh sahifaga qaytish</a>
+    </section>
+
+    <!-- ============================== BOSHLASH ========================= -->
+    <section class="exam-card" id="start" hidden>
+      <p class="exam-eyebrow">Onlayn imtihon</p>
+      <h1 class="exam-h1" id="start-title"></h1>
+      <p class="exam-desc" id="start-desc"></p>
+
+      <ul class="exam-meta" id="start-meta"></ul>
+
+      <form id="start-form" novalidate>
+        <div class="exam-field">
+          <label for="f-first">Ism *</label>
+          <input id="f-first" name="first_name" type="text" maxlength="80" required
+                 autocomplete="given-name" autocapitalize="words" enterkeyhint="next"
+                 placeholder="Masalan: Ali">
+        </div>
+        <div class="exam-field">
+          <label for="f-last">Familiya *</label>
+          <input id="f-last" name="last_name" type="text" maxlength="80" required
+                 autocomplete="family-name" autocapitalize="words" enterkeyhint="next"
+                 placeholder="Masalan: Valiyev">
+        </div>
+        <div class="exam-field">
+          <label for="f-group">Guruh *</label>
+          <input id="f-group" name="group" type="text" maxlength="60" required
+                 autocomplete="off" autocapitalize="characters" enterkeyhint="go"
+                 placeholder="Masalan: 101-A">
+        </div>
+
+        <p class="exam-error" id="start-error" hidden></p>
+
+        <p class="exam-note">
+          <strong>Muhim:</strong> har bir talaba imtihonni <b>bir marta</b> topshiradi.
+          Ism, familiya va guruhni to‘g‘ri kiriting — ular natijalarda ko‘rinadi.
+          Imtihon boshlangach vaqt to‘xtamaydi.
+        </p>
+
+        <button class="btn btn-primary btn-block" type="submit" id="start-btn">Imtihonni boshlash</button>
+      </form>
+    </section>
+
+    <!-- ================================ TEST =========================== -->
+    <section id="run" hidden>
+      <div class="exam-run-head">
+        <h1 class="exam-h1" id="run-title"></h1>
+        <p class="exam-muted" id="run-sub"></p>
+        <p class="exam-save" id="save-state" aria-live="polite"></p>
+      </div>
+
+      <div id="questions"></div>
+
+      <p class="exam-error" id="run-error" hidden></p>
+
+      <div class="exam-submit-bar">
+        <div class="exam-progress">
+          <strong id="answered-count">0</strong>
+          <span class="exam-muted" id="answered-total"></span>
+        </div>
+        <button class="btn btn-primary" type="button" id="submit-btn">Imtihonni yakunlash</button>
+      </div>
+    </section>
+
+    <!-- ============================== NATIJA =========================== -->
+    <section class="exam-card" id="result" hidden>
+      <p class="exam-eyebrow" id="result-eyebrow">Natija</p>
+      <h1 class="exam-h1" id="result-title"></h1>
+
+      <div class="score-box" id="score-box">
+        <span class="score-value" id="score-value">0</span>
+        <span class="score-max" id="score-max"></span>
+        <span class="score-label" id="score-label"></span>
+      </div>
+
+      <p class="exam-muted" id="result-note"></p>
+
+      <h2 class="exam-h2">Savollar bo‘yicha</h2>
+      <div id="result-list"></div>
+
+      <a class="btn btn-outline btn-block" href="index.html">Bosh sahifaga qaytish</a>
+    </section>
+
+  </main>
+
+  <footer class="exam-foot">
+    <span>StudyHub — onlayn imtihon</span>
+  </footer>
+
+  <script src="exam.js"></script>
+</body>
+</html>

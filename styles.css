@@ -696,3 +696,199 @@ textarea { min-height: 130px; resize: vertical; }
   .footer-grid { grid-template-columns: 1fr; }
   .mat-grid { grid-template-columns: 1fr; }
 }
+
+/* ===================== Admin: bo‘limlar (tablar) ======================== */
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover { background: var(--tint); color: var(--navy); }
+.tab.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ======================== Admin: imtihonlar ============================= */
+
+.pill-draft { background: var(--tint-2); border-color: var(--line); color: var(--muted); }
+.pill-published { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+.pill-closed { background: var(--note-bg); border-color: var(--note-line); color: var(--note-ink); }
+
+.exam-q-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 36px 0 18px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.q-list { display: flex; flex-direction: column; gap: 14px; }
+
+.q-empty {
+  padding: 26px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.94rem;
+}
+
+.q-item {
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.q-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.q-prompt { margin: 0; font-weight: 600; color: var(--navy); }
+.q-num { color: var(--muted); font-weight: 700; }
+
+.q-opts { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+
+.q-opt {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.q-opt.is-correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  color: var(--ok-ink);
+  font-weight: 600;
+}
+
+.q-opt .tick { flex: 0 0 auto; width: 16px; text-align: center; font-weight: 700; }
+
+.q-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Savol formasidagi variant qatorlari */
+.opt-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+.opt-row input[type="radio"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+.opt-row input[type="text"] { flex: 1 1 auto; min-width: 0; }
+
+.opt-row [data-opt-del] {
+  flex: 0 0 auto;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.opt-row [data-opt-del]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+  .tab { flex: 1 1 auto; }
+  .q-item { padding: 14px; }
+  .exam-q-head { margin-top: 28px; }
+}
+
+/* --------------------- Imtihon natijalari (admin) --------------------- */
+
+.t-nowrap { white-space: nowrap; }
+
+.exam-muted { color: var(--muted); font-size: 0.9rem; }
+
+.exam-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--navy-600);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.rd-item {
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--white);
+}
+
+.rd-item.is-ok { border-left-color: #2e9e63; }
+.rd-item.is-bad { border-left-color: #d0554b; }
+.rd-item.is-empty { border-left-color: #c2cede; }
+
+.res-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.res-prompt {
+  margin: 0;
+  flex: 1 1 auto;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.res-badge {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--navy-600);
+}
+
+.rd-item.is-ok .res-badge { background: var(--ok-bg); color: var(--ok-ink); }
+.rd-item.is-bad .res-badge { background: #fdecea; color: #8c1d18; }
+.rd-item.is-empty .res-badge { background: var(--tint-2); color: var(--muted); }
+
+.res-answer { margin: 0 0 4px; font-size: 0.9rem; }
+
+#result-detail { margin-top: 18px; }
+#result-detail .q-list { margin-bottom: 12px; }

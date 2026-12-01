@@ -13,3 +13,23 @@ studyhub-server.log
 Thumbs.db
 # SSH kaliti (hech qachon GitHub ga chiqmaydi)
 .ssh/
+
+# Sites (Freebuff) deploy/build vaqtinchalik fayllari
+.tools/
+sites/public/
+sites/node_modules/
+sites/.wrangler/
+sites/.dev.vars
+.secrets/
+
+# Ko'chirish uchun vaqtinchalik papka (deploy/KOCHIRISH.md)
+transfer/
+
+# Freebuff thread attachmentlari (loyiha kodi emas)
+.cloud-attachments/
+
+# Mahalliy zaxira nusxalar
+*.backup-*
+
+# Vaqtinchalik dev skriptlar
+sites/.tmp-*

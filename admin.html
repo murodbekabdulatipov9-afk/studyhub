@@ -149,6 +149,15 @@
     <section class="section" id="panel-view" hidden>
       <div class="container">
 
+        <div class="tab-bar" role="tablist" aria-label="Admin bo‘limlari">
+          <button class="tab is-active" id="tab-materials" type="button" role="tab"
+                  aria-selected="true" aria-controls="materials-pane">Materiallar</button>
+          <button class="tab" id="tab-exams" type="button" role="tab"
+                  aria-selected="false" aria-controls="exams-pane">Imtihonlar</button>
+        </div>
+
+        <div id="materials-pane" role="tabpanel" aria-labelledby="tab-materials">
+
         <div class="admin-toolbar">
           <div>
             <h2 style="margin:0">Materiallar</h2>
@@ -239,6 +248,176 @@
                 <button class="btn btn-outline" type="button" id="cancel-btn">Bekor qilish</button>
               </div>
             </form>
+          </div>
+        </div>
+        </div>
+
+        <!-- ======================= IMTIHONLAR BO‘LIMI ==================== -->
+        <div id="exams-pane" role="tabpanel" aria-labelledby="tab-exams" hidden>
+
+          <div class="admin-toolbar">
+            <div>
+              <h2 style="margin:0">Imtihonlar</h2>
+              <p class="form-note" style="margin:4px 0 0" id="exam-count"></p>
+            </div>
+            <button class="btn btn-primary" id="exam-new-btn" type="button">+ Yangi imtihon</button>
+          </div>
+
+          <div class="msg-error" id="exam-error" hidden></div>
+          <div class="msg-ok" id="exam-ok" hidden></div>
+
+          <div class="admin-grid">
+            <!-- -------------------- Imtihonlar jadvali ------------------- -->
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Nomi</th>
+                    <th>Holat</th>
+                    <th>Davomiyligi</th>
+                    <th>Savollar</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="exam-rows">
+                  <tr><td colspan="5" class="row-empty">Yuklanmoqda…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- -------------------- Imtihon formasi ---------------------- -->
+            <div class="editor-card" id="exam-editor" hidden>
+              <h3 id="exam-editor-title" style="margin-top:0">Yangi imtihon</h3>
+
+              <form id="exam-form" novalidate>
+                <input type="hidden" id="e-id" value="">
+
+                <div class="field">
+                  <label for="e-title">Nomi *</label>
+                  <input id="e-title" type="text" maxlength="200" required
+                         placeholder="Masalan: Anatomiya — oraliq imtihoni">
+                  <span class="help">3–200 belgi.</span>
+                </div>
+
+                <div class="field">
+                  <label for="e-desc">Tavsif</label>
+                  <textarea id="e-desc" maxlength="2000" style="min-height:80px"
+                            placeholder="Imtihon haqida qisqa izoh…"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="e-duration">Davomiyligi (daqiqa) *</label>
+                  <input id="e-duration" type="number" min="1" max="480" step="1" value="30" required>
+                  <span class="help">1–480 daqiqa.</span>
+                </div>
+
+                <div class="admin-actions">
+                  <button class="btn btn-primary" type="submit" id="exam-save-btn">Imtihon yaratish</button>
+                  <button class="btn btn-outline" type="button" id="exam-cancel-btn">Bekor qilish</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- ----------------------- Natijalar bloki -------------------- -->
+          <div id="results-block" hidden>
+            <div class="exam-q-head">
+              <div>
+                <h3 style="margin:0">Natijalar — <span id="r-exam-title"></span></h3>
+                <p class="form-note" style="margin:4px 0 0" id="r-exam-note"></p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="r-close-btn">Yopish</button>
+            </div>
+
+            <div class="msg-error" id="r-error" hidden></div>
+            <div class="msg-ok" id="r-ok" hidden></div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ism</th>
+                    <th>Familiya</th>
+                    <th>Guruh</th>
+                    <th>Boshlagan</th>
+                    <th>Tugagan</th>
+                    <th>Ball</th>
+                    <th>Holat</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="result-rows">
+                  <tr><td colspan="8" class="row-empty">Yuklanmoqda…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="editor-card" id="result-detail" hidden>
+              <h3 id="rd-title" style="margin-top:0"></h3>
+              <p class="form-note" id="rd-meta"></p>
+              <div id="rd-list" class="q-list"></div>
+              <div class="admin-actions" style="margin-top:12px">
+                <button class="btn btn-outline btn-sm" type="button" id="rd-close-btn">Batafsilni yopish</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------------------- Savollar bloki ---------------------- -->
+          <div id="questions-block" hidden>
+            <div class="exam-q-head">
+              <div>
+                <h3 style="margin:0">Savollar — <span id="q-exam-title"></span></h3>
+                <p class="form-note" style="margin:4px 0 0" id="q-exam-note"></p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="q-close-btn">Savollarni yopish</button>
+            </div>
+
+            <div class="msg-error" id="q-error" hidden></div>
+            <div class="msg-ok" id="q-ok" hidden></div>
+
+            <div class="admin-grid">
+              <div id="q-list" class="q-list"></div>
+
+              <div class="editor-card" id="q-editor">
+                <h3 id="q-editor-title" style="margin-top:0">Yangi savol</h3>
+
+                <form id="question-form" novalidate>
+                  <input type="hidden" id="q-id" value="">
+
+                  <div class="field">
+                    <label for="q-prompt">Savol matni *</label>
+                    <textarea id="q-prompt" maxlength="2000" required style="min-height:80px"
+                              placeholder="Savolni yozing…"></textarea>
+                  </div>
+
+                  <div class="field">
+                    <label>Variantlar *</label>
+                    <span class="help" style="margin:0 0 8px">2–10 ta variant.
+                      To‘g‘ri javobni radio tugma bilan belgilang.</span>
+                    <div id="q-options"></div>
+                    <div class="admin-actions" style="margin-top:10px">
+                      <button class="btn btn-outline btn-sm" type="button" id="q-add-option">+ Variant qo‘shish</button>
+                      <button class="btn btn-outline btn-sm" type="button" id="q-cancel-btn" hidden>Bekor qilish</button>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="q-points">Ball *</label>
+                      <input id="q-points" type="number" min="1" max="100" step="1" value="1" required>
+                    </div>
+                    <div class="field">
+                      <label for="q-position">Tartib (ixtiyoriy)</label>
+                      <input id="q-position" type="number" min="1" step="1" placeholder="avtomatik">
+                    </div>
+                  </div>
+
+                  <div class="admin-actions">
+                    <button class="btn btn-primary" type="submit" id="q-save-btn">Savol qo‘shish</button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </div>
